@@ -1,0 +1,4 @@
+gradio>=6.0
+openai>=2.0
+requests
+beautifulsoup4
