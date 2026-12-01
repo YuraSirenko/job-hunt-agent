@@ -174,7 +174,8 @@ with gr.Blocks(title="Job Hunt Agent") as demo:
     uid = gr.State("")
     llm_messages = gr.State([])
     session_usage = gr.State(agent.new_usage())
-    saved_name = gr.BrowserState("", storage_key="job_hunt_agent_name")
+    # without a fixed secret Gradio re-keys on every restart and the stored name can no longer be decrypted
+    saved_name = gr.BrowserState("", storage_key="job_hunt_agent_name", secret="job-hunt-agent")
 
     with gr.Row(equal_height=True):
         with gr.Column(scale=3):
@@ -198,14 +199,14 @@ with gr.Blocks(title="Job Hunt Agent") as demo:
                 usage_info = gr.Markdown(render_usage(agent.new_usage(), agent.new_usage(), "Gemini"),
                                          elem_classes="usage")
                 new_chat_btn = gr.Button("🧹 Нова розмова", size="sm", scale=0, min_width=140)
-        with gr.Column(scale=2, elem_classes="panel"):
+        with gr.Column(scale=2):
             with gr.Tabs():
                 with gr.Tab("👤 Профіль"):
-                    profile_md = gr.Markdown(render_profile(""))
+                    profile_md = gr.Markdown(render_profile(""), elem_classes="panel")
                 with gr.Tab("💼 Вакансії"):
-                    jobs_md = gr.Markdown(render_jobs(""))
+                    jobs_md = gr.Markdown(render_jobs(""), elem_classes="panel")
                 with gr.Tab("📚 База знань"):
-                    notes_md = gr.Markdown(render_notes(""))
+                    notes_md = gr.Markdown(render_notes(""), elem_classes="panel")
 
     with gr.Accordion("⚙️ Налаштування LLM", open=False):
         with gr.Row():
